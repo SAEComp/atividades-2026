@@ -1,7 +1,12 @@
 import { tarefas } from '../database/teste'
-import { dados } from '../interfaces/dados'
 
-export function filtrarService(concluido: boolean){
-    const tarefa_lista =tarefas
-    
+export function filtrarService(){
+    const tarefasFiltradas=[];
+
+    for(const tarefa of tarefas){
+        if(tarefa.concluido===true){
+            tarefasFiltradas.push(tarefa);
+        }
+    }
+    return tarefasFiltradas;
 }
